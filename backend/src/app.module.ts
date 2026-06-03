@@ -53,8 +53,8 @@ import { DataSource } from 'typeorm';
     },
   ],
 })
-export class AppModule implements OnModuleInit {
-  constructor(private dataSource: DataSource) {}
+export class AppModule {
+  constructor(private dataSource: DataSource) { }
 
   /**
    * 应用启动后自动执行种子数据初始化

@@ -44,7 +44,7 @@ export class UserService {
   async findById(userId: number): Promise<User | null> {
     return this.userRepository.findOne({
       where: { userId },
-      relations: ['roles'],
+      relations: ['roles', 'roles.menus'],
     });
   }
 

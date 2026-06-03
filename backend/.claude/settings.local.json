@@ -2,7 +2,10 @@
   "permissions": {
     "allow": [
       "Bash(npx nest *)",
-      "Bash(curl -s -I -X OPTIONS http://localhost:3000/api/login/account -H \"Origin: http://localhost:8000\" -H \"Access-Control-Request-Method: POST\")"
+      "Bash(curl -s -I -X OPTIONS http://localhost:3000/api/login/account -H \"Origin: http://localhost:8000\" -H \"Access-Control-Request-Method: POST\")",
+      "Bash(netstat -ano)",
+      "Bash(awk '{print $5}')",
+      "Bash(taskkill *)"
     ]
   }
 }

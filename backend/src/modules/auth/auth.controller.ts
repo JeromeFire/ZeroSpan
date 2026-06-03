@@ -7,13 +7,14 @@ import { Public } from './auth.decorator';
 @ApiTags('认证模块')
 @Controller()
 export class AuthController {
-  constructor(private authService: AuthService) {}
+  constructor(private authService: AuthService) { }
 
   @Public()
   @Post('login/account')
   @HttpCode(200)
   @ApiOperation({ summary: '账号密码登录' })
   async login(@Body() loginDto: LoginDto, @Req() req: any) {
+    console.log('here', loginDto);
     const user = await this.authService.validateUser(
       loginDto.username,
       loginDto.password,

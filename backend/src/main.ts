@@ -8,6 +8,9 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // watch 模式重启前先关闭 HTTP 服务与 DB 连接，避免 Windows 下端口占用 (EADDRINUSE)
+  app.enableShutdownHooks();
+
   // 全局路由前缀
   const prefix = process.env.APP_PREFIX || 'api';
   app.setGlobalPrefix(prefix);
@@ -51,5 +54,17 @@ async function bootstrap() {
 
   console.log(`🚀 应用已启动: http://localhost:${port}`);
   console.log(`📄 Swagger 文档: http://localhost:${port}/${prefix}/docs`);
+
+  // 优雅退出：确保端口释放后再退出（解决 watch 模式 EADDRINUSE）
+  const gracefulShutdown = async (signal: string) => {
+    console.log(`\n收到 ${signal}，正在关闭服务...`);
+    await app.close();
+    process.exit(0);
+  };
+
+  process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+  process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+  // Windows 下 nodemon/watch 发送的信号
+  process.on('SIGUSR2', () => gracefulShutdown('SIGUSR2'));
 }
 bootstrap();
