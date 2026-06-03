@@ -1,0 +1,16 @@
+{
+  "name": "zerospan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZeroSpan Monorepo",
+  "scripts": {
+    "dev:web": "pnpm --filter @zerospan/web dev",
+    "dev:server": "pnpm --filter @zerospan/server start:dev",
+    "dev": "pnpm run --parallel dev:web dev:server",
+    "build:web": "pnpm --filter @zerospan/web build",
+    "build:server": "pnpm --filter @zerospan/server build",
+    "build": "pnpm run --parallel build:web build:server",
+    "lint": "pnpm run --parallel lint",
+    "test": "pnpm run --parallel test"
+  }
+}

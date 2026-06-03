@@ -1,3 +1,6 @@
+# Dependencies
+**/node_modules
+
 # Logs
 logs
 *.log
@@ -7,11 +10,14 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
+# Build output
 dist
-dist1
 dist-ssr
 *.local
+build
+
+# Coverage
+coverage
 
 # Editor directories and files
 .vscode/*
@@ -23,3 +29,25 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Claude code local settings
+.claude/settings.local.json
+
+# Umi
+.umi
+.umi-production
+.umi-test
+.umi-undefined
+.turbopack
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Misc
+*.bak
+.history
+.temp/**
+.wrangler
+requestRecord.mock.js
