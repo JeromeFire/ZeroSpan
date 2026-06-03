@@ -50,4 +50,7 @@ export default {
   'menu.editor.mind': 'Mind Editor',
   'menu.editor.koni': 'Koni Editor',
   'menu.chatbot': 'AI Assistant',
+  'menu.bridge': 'Bridge',
+  'menu.bridge.token': 'Token',
+  'menu.bridge.chain': 'Chain',
 };

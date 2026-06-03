@@ -307,6 +307,27 @@ export default [
     ],
   },
   {
+    path: '/bridge',
+    name: 'bridge',
+    icon: 'swap',
+    routes: [
+      {
+        path: '/bridge',
+        redirect: '/bridge/token',
+      },
+      {
+        name: 'token',
+        path: '/bridge/token',
+        component: './bridge/token',
+      },
+      {
+        name: 'chain',
+        path: '/bridge/chain',
+        component: './bridge/chain',
+      },
+    ],
+  },
+  {
     path: '/chatbot',
     name: 'chatbot',
     icon: 'robot',

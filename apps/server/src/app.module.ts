@@ -6,10 +6,14 @@ import { AuthModule } from './modules/auth/auth.module';
 import { UserModule } from './modules/user/user.module';
 import { RoleModule } from './modules/role/role.module';
 import { MenuModule } from './modules/menu/menu.module';
+import { TokenModule } from './modules/token/token.module';
+import { ChainModule } from './modules/chain/chain.module';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { User } from './modules/user/entities/user.entity';
 import { Role } from './modules/role/entities/role.entity';
 import { Menu } from './modules/menu/entities/menu.entity';
+import { Token } from './modules/token/entities/token.entity';
+import { Chain } from './modules/chain/entities/chain.entity';
 import { seed } from './database/seeds/init.seeder';
 import { DataSource } from 'typeorm';
 
@@ -31,7 +35,7 @@ import { DataSource } from 'typeorm';
         username: configService.get<string>('DB_USERNAME', 'root'),
         password: configService.get<string>('DB_PASSWORD', ''),
         database: configService.get<string>('DB_DATABASE', 'zerospan'),
-        entities: [User, Role, Menu],
+        entities: [User, Role, Menu, Token, Chain],
         synchronize: true, // 开发环境自动同步表结构，生产环境应关闭
         charset: 'utf8mb4',
         logging: process.env.NODE_ENV !== 'production',
@@ -44,6 +48,8 @@ import { DataSource } from 'typeorm';
     UserModule,
     RoleModule,
     MenuModule,
+    TokenModule,
+    ChainModule,
   ],
   providers: [
     // 全局 JWT 认证守卫（所有接口默认需要认证，@Public() 装饰器跳过）
