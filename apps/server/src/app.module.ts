@@ -8,6 +8,7 @@ import { RoleModule } from './modules/role/role.module';
 import { MenuModule } from './modules/menu/menu.module';
 import { TokenModule } from './modules/token/token.module';
 import { ChainModule } from './modules/chain/chain.module';
+import { PublicModule } from './modules/public/public.module';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { User } from './modules/user/entities/user.entity';
 import { Role } from './modules/role/entities/role.entity';
@@ -50,6 +51,7 @@ import { DataSource } from 'typeorm';
     MenuModule,
     TokenModule,
     ChainModule,
+    PublicModule,
   ],
   providers: [
     // 全局 JWT 认证守卫（所有接口默认需要认证，@Public() 装饰器跳过）

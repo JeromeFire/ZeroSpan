@@ -15,10 +15,16 @@ async function bootstrap() {
   const prefix = process.env.APP_PREFIX || 'api';
   app.setGlobalPrefix(prefix);
 
-  // CORS 配置
+  // CORS 配置 - 支持多客户端（管理端:8000, 用户端:8080）
+  const corsOrigins = process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.split(',').map(o => o.trim())
+    : ['http://localhost:8000', 'http://localhost:8080'];
+
   app.enableCors({
-    origin: process.env.CORS_ORIGIN || 'http://localhost:8000',
+    origin: corsOrigins,
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
   });
 
   // 全局 DTO 校验管道

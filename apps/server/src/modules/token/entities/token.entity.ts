@@ -6,7 +6,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 
-@Entity('token')
+@Entity('t_token')
 export class Token {
   @PrimaryGeneratedColumn({ name: 'id', type: 'bigint' })
   id: number;

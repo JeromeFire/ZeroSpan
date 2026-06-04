@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@import "../css/theme.css";
+
+/* 全局动画定义 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* 全局样式 */
+* {
+  transition-property: background-color, border-color, color, opacity;
+  transition-timing-function: ease;
+  transition-duration: 150ms;
+}
+
+/* 科技奢华暗色主题 */
+[data-theme="dark"] {
+  /* 背景色 - 深邃黑紫 */
+  --color-surface: #0a0a0f;
+  --color-surface-muted: #12121a;
+  --color-surface-border: rgba(255, 255, 255, 0.06);
+  --color-surface-glass: rgba(255, 255, 255, 0.03);
+
+  /* 图标 ring 颜色 - 夜间浅色 */
+  --icon-ring-color: #171717;
+
+  /* 灰色系列 - Relay 风格 (12阶) */
+  --color-gray-1: hsl(0, 0%, 8.5%); /* #151515 */
+  --color-gray-2: hsl(0, 0%, 11%); /* #1C1C1C */
+  --color-gray-3: hsl(0, 0%, 13.6%); /* #f8f8f8 */
+  --color-gray-4: hsl(0, 0%, 15.8%); /* #282828 */
+  --color-gray-5: hsl(0, 0%, 17.9%); /* #2E2E2E */
+  --color-gray-6: hsl(0, 0%, 20.5%); /* #343434 */
+  --color-gray-7: hsl(0, 0%, 24.3%); /* #3E3E3E */
+  --color-gray-8: hsl(0, 0%, 31.2%); /* #505050 */
+  --color-gray-9: hsl(0, 0%, 43.9%); /* #707070 */
+  --color-gray-10: hsl(0, 0%, 49.4%); /* #7E7E7E */
+  --color-gray-11: hsl(0, 0%, 62.8%); /* #A0A0A0 */
+  --color-gray-12: hsl(0, 0%, 93%); /* #EDEDED */
+
+  /* 按钮专用色 */
+  --color-surface-input: var(--color-gray-3);
+  --color-surface-input-hover: var(--color-gray-4);
+
+  /* 文本色 */
+  --color-content: var(--color-gray-12);
+  --color-content-muted: var(--color-gray-11);
+
+  /* 主色调 - 醒目紫 */
+  --color-primary: #4615c8;
+  --color-primary-hover: #3901aa;
+  --color-primary-glow: rgba(139, 92, 246, 0.3);
+  --color-primary-foreground: #ffffff;
+
+  /* 渐变色 */
+  --gradient-primary: linear-gradient(135deg, #4615c8 0%, #3901aa 100%);
+  --gradient-glow: radial-gradient(
+    ellipse at center,
+    rgba(139, 92, 246, 0.15) 0%,
+    transparent 70%
+  );
+  --gradient-surface: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 100%
+  );
+
+  /* 状态色 */
+  --color-success: #34d399;
+  --color-error: #f87171;
+  --color-warning: #fbbf24;
+}
+
+/* 日间模式 */
+[data-theme="light"] {
+  --color-surface: #fafafa;
+  --color-surface-muted: #ffffff;
+  --color-surface-border: rgba(0, 0, 0, 0.08);
+  --color-surface-glass: rgba(255, 255, 255, 0.8);
+
+  /* 图标 ring 颜色 - 日间深色 */
+  --icon-ring-color: #fafafa;
+
+  /* 灰色系列 - 日间模式 */
+  --color-gray-1: hsl(0, 0%, 99%);
+  --color-gray-2: hsl(0, 0%, 97.3%);
+  --color-gray-3: hsl(0, 0%, 95.1%);
+  --color-gray-4: hsl(0, 0%, 93%);
+  --color-gray-5: hsl(0, 0%, 90.9%);
+  --color-gray-6: hsl(0, 0%, 88.7%);
+  --color-gray-7: hsl(0, 0%, 85.8%);
+  --color-gray-8: hsl(0, 0%, 78%);
+  --color-gray-9: hsl(0, 0%, 56.1%);
+  --color-gray-10: hsl(0, 0%, 52.3%);
+  --color-gray-11: hsl(0, 0%, 43.5%);
+  --color-gray-12: hsl(0, 0%, 9%);
+
+  /* 按钮专用色 - 日间更深 */
+  --color-surface-input: var(--color-gray-6);
+  --color-surface-input-hover: var(--color-gray-5);
+
+  /* 文本色 */
+  --color-content: var(--color-gray-12);
+  --color-content-muted: var(--color-gray-11);
+
+  --color-primary: #4615c8;
+  --color-primary-hover: #3901aa;
+  --color-primary-glow: rgba(139, 92, 246, 0.2);
+  --color-primary-foreground: #ffffff;
+
+  --gradient-primary: linear-gradient(135deg, #4615c8 0%, #6366f1 100%);
+  --gradient-glow: radial-gradient(
+    ellipse at center,
+    rgba(139, 92, 246, 0.1) 0%,
+    transparent 70%
+  );
+  --gradient-surface: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.02) 0%,
+    transparent 100%
+  );
+
+  --color-success: #10b981;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+}
+
+/* Popover 动画 - ease-out 缓动，从 scale(0.95) 浮现 */
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes popoverOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+}
+
+/* Dialog 动画 - ease-out 缓动，从 scale(0.95) 浮现 */
+@keyframes dialogOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialogOverlayOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes dialogContentIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes dialogContentOut {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+}
+
+/* 自定义滚动条 */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* 减少动画支持 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

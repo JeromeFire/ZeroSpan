@@ -5,11 +5,14 @@
   "description": "ZeroSpan Monorepo",
   "scripts": {
     "dev:web": "pnpm --filter @zerospan/web dev",
+    "dev:client": "pnpm --filter @zerospan/client-web dev",
     "dev:server": "pnpm --filter @zerospan/server start:dev",
     "dev": "pnpm run --parallel dev:web dev:server",
+    "dev:all": "pnpm run --parallel dev:web dev:client dev:server",
     "build:web": "pnpm --filter @zerospan/web build",
+    "build:client": "pnpm --filter @zerospan/client-web build",
     "build:server": "pnpm --filter @zerospan/server build",
-    "build": "pnpm run --parallel build:web build:server",
+    "build": "pnpm run --parallel build:web build:client build:server",
     "lint": "pnpm run --parallel lint",
     "test": "pnpm run --parallel test"
   }

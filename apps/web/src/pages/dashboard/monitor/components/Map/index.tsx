@@ -11,8 +11,8 @@ const DATA_COLORS = [
   '#ddd6fe',
   '#c4b5fd',
   '#a78bfa',
-  '#8b5cf6',
-  '#7c3aed',
+  '#4615c8',
+  '#3901aa',
   '#6d28d9',
 ];
 

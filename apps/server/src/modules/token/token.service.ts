@@ -49,6 +49,27 @@ export class TokenService {
   }
 
   /**
+   * 查询所有 Token
+   */
+  async findAll(): Promise<Token[]> {
+    return this.tokenRepository.find({ where: { status: 1 }, order: { chainId: 'ASC', id: 'ASC' } });
+  }
+
+  /**
+   * 根据链ID查询 Token
+   */
+  async findByChainId(chainId: number): Promise<Token[]> {
+    return this.tokenRepository.find({ where: { chainId, status: 1 }, order: { id: 'ASC' } });
+  }
+
+  /**
+   * 根据代币符号查询 Token
+   */
+  async findBySymbol(symbol: string): Promise<Token[]> {
+    return this.tokenRepository.find({ where: { symbol, status: 1 }, order: { chainId: 'ASC', id: 'ASC' } });
+  }
+
+  /**
    * 根据 ID 查询
    */
   async findById(id: number): Promise<Token | null> {

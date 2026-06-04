@@ -6,7 +6,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 
-@Entity('chain')
+@Entity('t_chain')
 export class Chain {
   @PrimaryColumn({ name: 'chain_id', type: 'int', comment: '链ID' })
   chainId: number;

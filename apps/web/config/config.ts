@@ -150,6 +150,7 @@ export default defineConfig({
       variant: 'filled',
       theme: {
         token: {
+          colorPrimary: '#1677ff',
           fontFamily: 'AlibabaSans, sans-serif',
         },
       },

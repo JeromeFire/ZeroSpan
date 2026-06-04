@@ -1,0 +1,164 @@
+:root {
+  --primary0: #003e6b;
+  --primary1: #0a558c;
+  --primary2: #0f609b;
+  --primary3: #186faf;
+  --primary4: #2680c2;
+  --primary5: #4098d7;
+  --primary6: #62b0e8;
+  --primary7: #84c5f4;
+  --primary8: #b6e0fe;
+  --primary9: #dceefb;
+
+  --secondary0: #102a43;
+  --secondary1: #243b53;
+  --secondary2: #334e68;
+  --secondary3: #486581;
+  --secondary4: #627d98;
+  --secondary5: #829ab1;
+  --secondary6: #9fb3c8;
+  --secondary7: #bcccdc;
+  --secondary8: #d9e2ec;
+  --secondary9: #f0f4f8;
+
+  --green0: #004440;
+  --green1: #016457;
+  --green2: #048271;
+  --green3: #079a82;
+  --green4: #17b897;
+  --green5: #2dcca7;
+  --green6: #5fe3c0;
+  --green7: #8eedd1;
+  --green8: #c6f7e9;
+  --green9: #f0fcf9;
+
+  --red0: #610404;
+  --red1: #780a0a;
+  --red2: #911111;
+  --red3: #a61b1b;
+  --red4: #ba2525;
+  --red5: #d64545;
+  --red6: #e66a6a;
+  --red7: #f29b9b;
+  --red8: #facdcd;
+  --red9: #ffeeee;
+
+  --brown0: #513c06;
+  --brown1: #7c5e10;
+  --brown2: #a27c1a;
+  --brown3: #c99a2e;
+  --brown4: #e9b949;
+  --brown5: #f7d070;
+  --brown6: #f9da8b;
+  --brown7: #f8e3a3;
+  --brown8: #fcefc7;
+  --brown9: #fffaeb;
+}
+
+@theme {
+  --color-primary-0: var(--primary0);
+  --color-primary-1: var(--primary1);
+  --color-primary-2: var(--primary2);
+  --color-primary-3: var(--primary3);
+  --color-primary-4: var(--primary4);
+  --color-primary-5: var(--primary5);
+  --color-primary-6: var(--primary6);
+  --color-primary-7: var(--primary7);
+  --color-primary-8: var(--primary8);
+  --color-primary-9: var(--primary9);
+
+  --color-secondary-0: var(--secondary0);
+  --color-secondary-1: var(--secondary1);
+  --color-secondary-2: var(--secondary2);
+  --color-secondary-3: var(--secondary3);
+  --color-secondary-4: var(--secondary4);
+  --color-secondary-5: var(--secondary5);
+  --color-secondary-6: var(--secondary6);
+  --color-secondary-7: var(--secondary7);
+  --color-secondary-8: var(--secondary8);
+  --color-secondary-9: var(--secondary9);
+
+  --color-green-0: var(--green0);
+  --color-green-1: var(--green1);
+  --color-green-2: var(--green2);
+  --color-green-3: var(--green3);
+  --color-green-4: var(--green4);
+  --color-green-5: var(--green5);
+  --color-green-6: var(--green6);
+  --color-green-7: var(--green7);
+  --color-green-8: var(--green8);
+  --color-green-9: var(--green9);
+
+  --color-red-0: var(--red0);
+  --color-red-1: var(--red1);
+  --color-red-2: var(--red2);
+  --color-red-3: var(--red3);
+  --color-red-4: var(--red4);
+  --color-red-5: var(--red5);
+  --color-red-6: var(--red6);
+  --color-red-7: var(--red7);
+  --color-red-8: var(--red8);
+  --color-red-9: var(--red9);
+
+  --color-brown-0: var(--brown0);
+  --color-brown-1: var(--brown1);
+  --color-brown-2: var(--brown2);
+  --color-brown-3: var(--brown3);
+  --color-brown-4: var(--brown4);
+  --color-brown-5: var(--brown5);
+  --color-brown-6: var(--brown6);
+  --color-brown-7: var(--brown7);
+  --color-brown-8: var(--brown8);
+  --color-brown-9: var(--brown9);
+
+  --color-primary: var(--primary5);
+  --color-primary-foreground: #ffffff;
+  --color-primary-hover: var(--primary4);
+
+  --color-surface: var(--color-surface);
+  --color-surface-muted: var(--secondary9);
+  --color-surface-border: var(--secondary8);
+  --color-surface-secondary: var(--color-surface-secondary);
+
+  --color-content: var(--secondary0);
+  --color-content-muted: var(--secondary4);
+}
+
+/* 
+  中等色
+  - 这些是你使用最多的颜色，占大多数 你的UI。
+  - 将它们用于大多数文本、背景和边框， 还有次要按钮和链接。
+*/
+
+/* 
+  次要色
+  - 这些颜色应该在整个UI中使用得相当保守 避免过度使用原色。
+  - 在你需要的时候使用它们 元素来突出，或者强化错误状态或积极状态 趋势与适当的语义颜色。
+*/
+
+@function rem($px) {
+  @return math.div($px, 7.5) * 1vw;
+}
+
+@function m_rem($px) {
+  @return math.div($px, 3.75) * 1vw;
+}
+
+@function p_rem($px) {
+  @return math.div($px, 14.4) * 1vw;
+}
+
+/* 小屏幕手机 */
+@media only screen and (max-width: 500px) {
+  /* 样式规则 */
+}
+
+/* 中等屏幕手机和平板 */
+@media only screen and (min-width: 481px) and (max-width: 768px) {
+  /* 样式规则 */
+}
+
+/* 大屏幕设备 */
+@media only screen and (min-width: 769px) {
+  /* 样式规则 */
+}

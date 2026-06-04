@@ -1,5 +1,9 @@
 import type { ProLayoutProps } from '@ant-design/pro-components';
 
+/** 主色调常量 — 全局唯一配置源 */
+export const COLOR_PRIMARY = '#1677ff';
+export const COLOR_PRIMARY_HOVER = '#4096ff';
+
 /**
  * @name
  */
@@ -7,7 +11,7 @@ const Settings: ProLayoutProps & {
   logo?: string;
 } = {
   navTheme: 'light',
-  colorPrimary: '#1677ff',
+  colorPrimary: COLOR_PRIMARY,
   layout: 'mix',
   contentWidth: 'Fluid',
   fixedHeader: false,

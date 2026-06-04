@@ -116,7 +116,7 @@ const Analysis: FC<AnalysisProps> = () => {
         />
       </Suspense>
 
-      <Row
+      {/* <Row
         gutter={24}
         style={{
           marginTop: 24,
@@ -143,7 +143,7 @@ const Analysis: FC<AnalysisProps> = () => {
             />
           </Suspense>
         </Col>
-      </Row>
+      </Row> */}
 
       <Suspense fallback={null}>
         <OfflineData

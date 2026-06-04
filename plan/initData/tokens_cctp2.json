@@ -1,0 +1,366 @@
+{
+  "code": 200,
+  "data": [
+    {
+      "id": 78,
+      "chainId": 1,
+      "chainName": "EthereumMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "1",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": [
+        {
+          "tagName": "Native",
+          "tagLogo": "https://cdn.fireflylabs.app/uploads/76a9463c-c95e-459c-b550-313a4066e4b5.webp"
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "chainId": 10,
+      "chainName": "OptimismMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "1",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": [
+        {
+          "tagName": "Native",
+          "tagLogo": "https://cdn.fireflylabs.app/uploads/76a9463c-c95e-459c-b550-313a4066e4b5.webp"
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "chainId": 42161,
+      "chainName": "ArbitrumOneMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "1",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": [
+        {
+          "tagName": "Native",
+          "tagLogo": "https://cdn.fireflylabs.app/uploads/76a9463c-c95e-459c-b550-313a4066e4b5.webp"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "chainId": 59144,
+      "chainName": "LineaMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0x176211869cA2b568f2A7D4EE941E073a821EE1ff",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "1",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": [
+        {
+          "tagName": "Native",
+          "tagLogo": "https://cdn.fireflylabs.app/uploads/76a9463c-c95e-459c-b550-313a4066e4b5.webp"
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "chainId": 8453,
+      "chainName": "BaseMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "1",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": [
+        {
+          "tagName": "Native",
+          "tagLogo": "https://cdn.fireflylabs.app/uploads/76a9463c-c95e-459c-b550-313a4066e4b5.webp"
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "chainId": 137,
+      "chainName": "PolygonPoSMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "1",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": [
+        {
+          "tagName": "Native",
+          "tagLogo": "https://cdn.fireflylabs.app/uploads/76a9463c-c95e-459c-b550-313a4066e4b5.webp"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "chainId": 1024004,
+      "chainName": "SolanaMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "0",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": [
+        {
+          "tagName": "Native",
+          "tagLogo": "https://cdn.fireflylabs.app/uploads/76a9463c-c95e-459c-b550-313a4066e4b5.webp"
+        }
+      ]
+    },
+    {
+      "id": 199,
+      "chainId": 146,
+      "chainName": "Sonic",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0x29219dd400f2bf60e5a23d13be72b486d4038894",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "1",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": []
+    },
+    {
+      "id": 203,
+      "chainId": 130,
+      "chainName": "UnichainMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0x078D782b760474a361dDA0AF3839290b0EF57AD6",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "1",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": [
+        {
+          "tagName": "Native",
+          "tagLogo": "https://cdn.fireflylabs.app/uploads/76a9463c-c95e-459c-b550-313a4066e4b5.webp"
+        }
+      ]
+    },
+    {
+      "id": 206,
+      "chainId": 480,
+      "chainName": "WorldChainMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC.e",
+      "address": "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "1",
+      "usdSource": "custom",
+      "onChainName": "USDC.e",
+      "onChainSymbol": "USDC",
+      "currencyTags": []
+    },
+    {
+      "id": 207,
+      "chainId": 57073,
+      "chainName": "InkMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0x2D270e6886d130D724215A266106e6832161EAEd",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "1",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": []
+    },
+    {
+      "id": 251,
+      "chainId": 1024009,
+      "chainName": "StarknetMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0x033068f6539f8e6e6b131e6b2b814e6c34a5224bc66947c47dab9dfee93b35fb",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "0",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": []
+    },
+    {
+      "id": 295,
+      "chainId": 98866,
+      "chainName": "PlumeMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0xdddd73f5df1f0dc31373357beac77545dc5a6f3f",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDT.png",
+      "priceUsd": "1",
+      "usdSource": "custom",
+      "onChainName": "USDT",
+      "onChainSymbol": "USDT",
+      "currencyTags": [
+        {
+          "tagName": "Native",
+          "tagLogo": "https://cdn.fireflylabs.app/uploads/76a9463c-c95e-459c-b550-313a4066e4b5.webp"
+        }
+      ]
+    },
+    {
+      "id": 316,
+      "chainId": 1329,
+      "chainName": "SeiMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0xe15fC38F6D8c56aF07bbCBe3BAf5708A2Bf42392",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "0",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": [
+        {
+          "tagName": "Native",
+          "tagLogo": "https://cdn.fireflylabs.app/uploads/76a9463c-c95e-459c-b550-313a4066e4b5.webp"
+        }
+      ]
+    },
+    {
+      "id": 319,
+      "chainId": 43114,
+      "chainName": "AvalancheMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "1",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": [
+        {
+          "tagName": "Native",
+          "tagLogo": "https://cdn.fireflylabs.app/uploads/76a9463c-c95e-459c-b550-313a4066e4b5.webp"
+        }
+      ]
+    },
+    {
+      "id": 322,
+      "chainId": 81224,
+      "chainName": "CodexMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0xd996633a415985DBd7D6D12f4A4343E31f5037cf",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "0",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": [
+        {
+          "tagName": "Native",
+          "tagLogo": "https://cdn.fireflylabs.app/uploads/76a9463c-c95e-459c-b550-313a4066e4b5.webp"
+        }
+      ]
+    },
+    {
+      "id": 336,
+      "chainId": 2818,
+      "chainName": "MorphMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0xCfb1186F4e93D60E60a8bDd997427D1F33bc372B",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "0",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": []
+    },
+    {
+      "id": 433,
+      "chainId": 999,
+      "chainName": "HyperliquidMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "1",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": []
+    },
+    {
+      "id": 435,
+      "chainId": 50,
+      "chainName": "XDCMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0xfa2958cb79b0491cc627c1557f441ef849ca8eb1",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "0",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": []
+    },
+    {
+      "id": 440,
+      "chainId": 143,
+      "chainName": "MonadMainnet",
+      "symbol": "USDC",
+      "aliasName": "USDC",
+      "address": "0x754704bc059f8c67012fed69bc8a327a5aafb603",
+      "decimal": 6,
+      "icon": "https://cdn.fireflylabs.app/public/token/USDC2.png",
+      "priceUsd": "1",
+      "usdSource": "custom",
+      "onChainName": "USDC",
+      "onChainSymbol": "USDC",
+      "currencyTags": []
+    }
+  ],
+  "message": "success"
+}
