@@ -245,6 +245,37 @@
   background: rgba(255, 255, 255, 0.25);
 }
 
+/* 科幻流光按钮效果 */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 25%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn-glow {
+  box-shadow: 0 0 15px rgba(var(--color-primary-rgb, 99, 102, 241), 0.4),
+              0 0 30px rgba(var(--color-primary-rgb, 99, 102, 241), 0.2);
+}
+
 /* 减少动画支持 */
 @media (prefers-reduced-motion: reduce) {
   * {

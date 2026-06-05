@@ -8,6 +8,7 @@ import { RoleModule } from './modules/role/role.module';
 import { MenuModule } from './modules/menu/menu.module';
 import { TokenModule } from './modules/token/token.module';
 import { ChainModule } from './modules/chain/chain.module';
+import { BridgeModule } from './modules/bridge/bridge.module';
 import { PublicModule } from './modules/public/public.module';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { User } from './modules/user/entities/user.entity';
@@ -15,6 +16,7 @@ import { Role } from './modules/role/entities/role.entity';
 import { Menu } from './modules/menu/entities/menu.entity';
 import { Token } from './modules/token/entities/token.entity';
 import { Chain } from './modules/chain/entities/chain.entity';
+import { BridgeOrder } from './modules/bridge/entities/bridge-order.entity';
 import { seed } from './database/seeds/init.seeder';
 import { DataSource } from 'typeorm';
 
@@ -36,7 +38,7 @@ import { DataSource } from 'typeorm';
         username: configService.get<string>('DB_USERNAME', 'root'),
         password: configService.get<string>('DB_PASSWORD', ''),
         database: configService.get<string>('DB_DATABASE', 'zerospan'),
-        entities: [User, Role, Menu, Token, Chain],
+        entities: [User, Role, Menu, Token, Chain, BridgeOrder],
         synchronize: true, // 开发环境自动同步表结构，生产环境应关闭
         charset: 'utf8mb4',
         logging: process.env.NODE_ENV !== 'production',
@@ -51,6 +53,7 @@ import { DataSource } from 'typeorm';
     MenuModule,
     TokenModule,
     ChainModule,
+    BridgeModule,
     PublicModule,
   ],
   providers: [

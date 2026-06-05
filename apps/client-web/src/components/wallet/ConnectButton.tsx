@@ -1,12 +1,11 @@
 'use client';
 
 import { ConnectButton as RainbowConnectButton } from '@rainbow-me/rainbowkit';
-import { truncateAddress } from '@/lib/utils';
 
 export function ConnectButton() {
   return (
     <RainbowConnectButton.Custom>
-      {({ account, chain, openAccountModal, openChainModal, openConnectModal, mounted }) => {
+      {({ account, chain, openAccountModal, openConnectModal, mounted }) => {
         const ready = mounted;
         const connected = ready && account && chain;
 
@@ -23,47 +22,24 @@ export function ConnectButton() {
                   <button
                     onClick={openConnectModal}
                     type="button"
-                    className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+                    className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary-hover transition-all duration-200 hover:shadow-lg hover:shadow-primary/20 active:scale-95"
                   >
                     连接钱包
                   </button>
                 );
               }
 
-              if (chain.unsupported) {
-                return (
-                  <button
-                    onClick={openChainModal}
-                    type="button"
-                    className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 transition-colors"
-                  >
-                    错误网络
-                  </button>
-                );
-              }
-
               return (
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={openChainModal}
-                    type="button"
-                    className="flex items-center gap-1 rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-700"
-                  >
-                    {chain.hasIcon && (
-                      <div className="h-5 w-5 overflow-hidden rounded-full">
-                        <img alt={chain.name ?? 'Chain icon'} src={chain.iconUrl} className="h-full w-full" />
-                      </div>
-                    )}
-                    {chain.name}
-                  </button>
-                  <button
-                    onClick={openAccountModal}
-                    type="button"
-                    className="rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-700"
-                  >
-                    {truncateAddress(account.address)}
-                  </button>
-                </div>
+                <button
+                  onClick={openAccountModal}
+                  type="button"
+                  className="flex items-center gap-2 rounded-xl bg-surface-muted border border-surface-border px-3.5 py-2 text-sm font-medium text-content hover:border-primary/30 hover:bg-surface-muted/80 transition-all duration-200 active:scale-95"
+                >
+                  <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
+                  <span className="font-mono text-xs">
+                    {account.address.slice(0, 6)}...{account.address.slice(-4)}
+                  </span>
+                </button>
               );
             })()}
           </div>
