@@ -70,7 +70,7 @@ export function SlippageSettings({
           <div className="flex items-start gap-2 mb-4 p-3 rounded-lg" style={{ backgroundColor: 'var(--color-gray-3)' }}>
             <Info className="w-4 h-4 text-content-muted mt-0.5 flex-shrink-0" />
             <p className="text-xs text-content-muted leading-relaxed">
-              We'll set the slippage automatically to minimize the failure rate.
+              We&apos;ll set the slippage automatically to minimize the failure rate.
             </p>
           </div>
 

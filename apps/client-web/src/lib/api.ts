@@ -22,24 +22,26 @@ async function request<T>(endpoint: string, options?: RequestInit): Promise<T> {
     ...options,
   });
 
+  const json = await res.json().catch(() => null);
+
+  // 后端异常过滤器格式: { success: false, errorCode, errorMessage }
+  if (json && json.success === false) {
+    throw new Error(json.errorMessage || `请求失败 (${res.status})`);
+  }
+
+  // HTTP 层错误（4xx/5xx）且非标准格式
   if (!res.ok) {
-    throw new Error(`API Error: ${res.status} ${res.statusText}`);
+    const serverMsg = json?.message || json?.data?.message;
+    throw new Error(serverMsg || `请求失败 (${res.status})`);
   }
 
-  const json: WrappedResponse<T> = await res.json();
-
-  // TransformInterceptor 包装层
-  if (!json.success) {
-    throw new Error('Request failed');
+  // TransformInterceptor 业务层 code !== 200
+  const inner = json?.data;
+  if (inner && inner.code !== 200) {
+    throw new Error(inner.message || '请求失败');
   }
 
-  // PublicController 返回的业务层
-  const inner = json.data;
-  if (inner.code !== 200) {
-    throw new Error(inner.message || 'Unknown API error');
-  }
-
-  return inner.data;
+  return inner?.data;
 }
 
 export const api = {

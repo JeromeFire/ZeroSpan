@@ -7,8 +7,11 @@ export const tokenMessengerAbi = [
       { name: 'destinationDomain', type: 'uint32' },
       { name: 'mintRecipient', type: 'bytes32' },
       { name: 'burnToken', type: 'address' },
+      { name: 'destinationCaller', type: 'bytes32' },
+      { name: 'maxFee', type: 'uint256' },
+      { name: 'minFinalityThreshold', type: 'uint32' },
     ],
-    outputs: [{ name: '', type: 'uint64' }],
+    outputs: [],
     stateMutability: 'nonpayable',
   },
 ] as const;
@@ -21,7 +24,16 @@ export const messageTransmitterAbi = [
       { name: 'message', type: 'bytes' },
       { name: 'attestation', type: 'bytes' },
     ],
-    outputs: [{ name: '', type: 'bool' }],
+    outputs: [],
     stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    name: 'usedNonces',
+    inputs: [
+      { name: 'messageHash', type: 'bytes32' },
+    ],
+    outputs: [{ name: '', type: 'bool' }],
+    stateMutability: 'view',
   },
 ] as const;

@@ -325,6 +325,11 @@ export default [
         path: '/bridge/chain',
         component: './bridge/chain',
       },
+      {
+        name: 'order',
+        path: '/bridge/order',
+        component: './bridge/order',
+      },
     ],
   },
   {

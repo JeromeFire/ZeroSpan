@@ -1,5 +1,6 @@
 'use client';
 
+import { memo } from 'react';
 import { TokenSelectorButton } from './TokenSelectorButton';
 
 interface BridgePanelProps {
@@ -16,7 +17,7 @@ interface BridgePanelProps {
   onTokenClick?: () => void;
 }
 
-export function BridgePanel({
+export const BridgePanel = memo(function BridgePanel({
   type,
   walletAddress = '0x1234...5678',
   tokenSymbol,
@@ -32,12 +33,7 @@ export function BridgePanel({
   const isFrom = type === 'from';
 
   return (
-    <div
-      className="relative rounded-2xl border border-surface-border bg-surface-muted/80 backdrop-blur-xl p-4 overflow-hidden"
-      style={{
-        animation: `fadeInUp 0.5s ease-out ${isFrom ? '0.1s' : '0.3s'} both`,
-      }}
-    >
+    <div className="relative rounded-2xl border border-surface-border bg-surface-muted/80 backdrop-blur-xl p-4 overflow-hidden">
       {/* 玻璃质感高光 */}
       <div className="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent pointer-events-none" />
 
@@ -66,11 +62,18 @@ export function BridgePanel({
         <div className="flex-1 min-w-0">
           {isFrom ? (
             <input
-              type="number"
+              type="text"
+              inputMode="decimal"
               placeholder="0.00"
               value={amount}
-              onChange={(e) => onAmountChange?.(e.target.value)}
-              className="w-full text-3xl font-semibold font-[family-name:var(--font-display)] bg-transparent outline-none text-content placeholder:text-content-muted/30 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:placeholder:text-content-muted/50 transition-colors duration-200"
+              onChange={(e) => {
+                const val = e.target.value;
+                // 允许空值、数字、小数点，且只能有一个小数点
+                if (val === '' || /^\d*\.?\d*$/.test(val)) {
+                  onAmountChange?.(val);
+                }
+              }}
+              className="w-full text-3xl font-semibold font-[family-name:var(--font-display)] bg-transparent outline-none text-content placeholder:text-content-muted/30 focus:placeholder:text-content-muted/50 transition-colors duration-200"
             />
           ) : (
             <div className="w-full text-3xl font-semibold font-[family-name:var(--font-display)] text-content">
@@ -93,7 +96,7 @@ export function BridgePanel({
       <div className="relative flex items-center justify-between mt-3">
         {/* 左侧：USD 估值 */}
         <span className="text-xs text-content-muted">
-          ≈ <span className="text-content font-medium">${usdValue}</span> USD
+          ≈ <span className="text-content font-medium">${usdValue}</span>
         </span>
 
         {/* 右侧：FROM 显示余额和百分比按钮，TO 不显示 */}
@@ -116,4 +119,4 @@ export function BridgePanel({
       </div>
     </div>
   );
-}
+});

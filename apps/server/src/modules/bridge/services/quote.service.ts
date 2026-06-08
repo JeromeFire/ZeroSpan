@@ -150,6 +150,9 @@ export class QuoteService {
             amount,
             destinationDomain: String(toChain.domain),
             burnToken: fromUsdc.address,
+            destinationCaller: '0x0000000000000000000000000000000000000000000000000000000000000000',
+            maxFee: '500', // 0.0005 USDC（Circle 官方示例值）
+            minFinalityThreshold: '1000', // Fast Transfer（≤1000 为 Fast, ≥2000 为 Standard）
           },
         },
         {

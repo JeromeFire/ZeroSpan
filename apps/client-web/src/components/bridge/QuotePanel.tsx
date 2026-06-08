@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, memo, useCallback } from 'react';
 import type { Quote } from '@/types/quote';
 
 interface QuotePanelProps {
@@ -8,8 +8,12 @@ interface QuotePanelProps {
   isLoading?: boolean;
 }
 
-export function QuotePanel({ quote, isLoading = false }: QuotePanelProps) {
+export const QuotePanel = memo(function QuotePanel({ quote, isLoading = false }: QuotePanelProps) {
   const [expanded, setExpanded] = useState(false);
+
+  const toggleExpanded = useCallback(() => {
+    setExpanded(prev => !prev);
+  }, []);
 
   if (isLoading) {
     return (
@@ -63,13 +67,10 @@ export function QuotePanel({ quote, isLoading = false }: QuotePanelProps) {
               </span>
             </div>
 
-            {/* 平台免费提示 */}
-            <div className="flex items-center gap-1.5 py-1">
-              <svg className="w-3.5 h-3.5 text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                <polyline points="22 4 12 14.01 9 11.01" />
-              </svg>
-              <span className="text-xs text-success font-medium">平台免费提供跨链服务</span>
+            {/* 平台收费 */}
+            <div className="flex items-center justify-between py-1">
+              <span className="text-xs text-content-muted">平台收费</span>
+              <span className="text-xs font-semibold text-success">免费</span>
             </div>
           </div>
         )}
@@ -77,7 +78,7 @@ export function QuotePanel({ quote, isLoading = false }: QuotePanelProps) {
         {/* 展开/收起按钮 */}
         <button
           type="button"
-          onClick={() => setExpanded(!expanded)}
+          onClick={toggleExpanded}
           className="w-full flex items-center justify-center gap-1 mt-2 py-1 text-[11px] text-content-muted hover:text-primary transition-colors"
         >
           <span>{expanded ? '收起详情' : '查看详情'}</span>
@@ -94,4 +95,4 @@ export function QuotePanel({ quote, isLoading = false }: QuotePanelProps) {
       </div>
     </div>
   );
-}
+});

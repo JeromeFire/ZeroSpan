@@ -1,47 +1,61 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
+import { CCTP2_DOMAINS } from '@/lib/cctp2';
 
+// 主网用 production API，测试网用 sandbox API
 const IRIS_API_BASE = 'https://iris-api.circle.com';
-const IRIS_SANDBOX_API_BASE = 'https://iris-api-sandbox.circle.com';
 
-// 根据环境选择 API
-const getIrisApiBase = () => {
-  // 测试网用 sandbox，主网用 production
-  // V1 暂用 sandbox
-  return IRIS_SANDBOX_API_BASE;
-};
-
-interface AttestationResponse {
+// Circle 官方 CCTP V2 Attestation 响应格式
+interface AttestationMessage {
+  message: string;
   attestation: string;
-  status: 'pending' | 'complete';
+  status: string;
+  forwardTxHash?: string; // Relayer 自动 mint 的目标链交易哈希
 }
 
-async function fetchAttestation(txHash: string): Promise<AttestationResponse> {
-  const base = getIrisApiBase();
-  const res = await fetch(`${base}/attestations/${txHash}`);
+interface AttestationResponse {
+  messages: AttestationMessage[];
+}
+
+async function fetchAttestation(
+  txHash: string,
+  srcDomain: number,
+): Promise<AttestationMessage | null> {
+  const url = `${IRIS_API_BASE}/v2/messages/${srcDomain}?transactionHash=${txHash}`;
+  const res = await fetch(url);
 
   if (!res.ok) {
-    // 如果是 404，说明证明还未生成
     if (res.status === 404) {
-      return { attestation: '', status: 'pending' };
+      return null;
     }
     throw new Error(`Attestation API error: ${res.status}`);
   }
 
-  return res.json();
+  const data: AttestationResponse = await res.json();
+  return data.messages?.[0] ?? null;
 }
 
-export function useAttestation(txHash: string | null | undefined) {
+/**
+ * 轮询 Circle Iris API 获取 CCTP V2 跨链证明
+ * @param txHash - burn 交易的 txHash
+ * @param fromChainId - 源链的 chainId（用于获取 CCTP domain）
+ */
+export function useAttestation(txHash: string | null | undefined, fromChainId: number | undefined) {
+  const srcDomain = fromChainId ? CCTP2_DOMAINS[fromChainId] : undefined;
+
   return useQuery({
-    queryKey: ['attestation', txHash],
-    queryFn: () => fetchAttestation(txHash!),
-    enabled: !!txHash,
+    queryKey: ['attestation-v2', txHash, srcDomain],
+    queryFn: () => fetchAttestation(txHash!, srcDomain!),
+    enabled: !!txHash && srcDomain !== undefined,
     refetchInterval: (query) => {
-      if (query.state.data?.status === 'complete') return false;
-      return 10_000; // 每 10 秒轮询
+      const data = query.state.data;
+      // attestation 已获取 → 停止轮询（mint 状态由 useMintStatus 检查）
+      if (data?.status === 'complete') return false;
+      // attestation 还没生成 → 继续轮询
+      return 5_000;
     },
-    retry: 60, // 最多重试 60 次
+    retry: 120, // 最多重试 120 次（约 10 分钟）
     staleTime: 0,
   });
 }

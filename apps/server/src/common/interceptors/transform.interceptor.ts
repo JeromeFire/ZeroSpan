@@ -19,11 +19,26 @@ export class TransformInterceptor<T>
   ): Observable<ApiResponse<T>> {
     const traceId = uuid();
     return next.handle().pipe(
-      map((data) => ({
-        success: true,
-        data,
-        traceId,
-      })),
+      map((data) => {
+        // 如果控制器已手动包装 { code, data, message }，直接透传
+        if (data && typeof data === 'object' && 'code' in data && 'data' in data) {
+          return {
+            success: true,
+            data,
+            traceId,
+          };
+        }
+        // 否则统一包装为 { code: 200, data: ..., message: 'success' }
+        return {
+          success: true,
+          data: {
+            code: 200,
+            data,
+            message: 'success',
+          },
+          traceId,
+        };
+      }),
     );
   }
 }

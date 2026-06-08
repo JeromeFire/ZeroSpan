@@ -1,14 +1,30 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { useWriteContract, useAccount, useChainId } from 'wagmi';
-import { parseUnits, type Hash } from 'viem';
+import { useWriteContract, useAccount, usePublicClient, useSwitchChain } from 'wagmi';
+import { type Hash, keccak256, toBytes, createPublicClient, http } from 'viem';
+import { mainnet, optimism, arbitrum, base, polygon, avalanche } from 'viem/chains';
 import { api } from '@/lib/api';
 import { erc20Abi } from '@/abis/erc20';
-import { tokenMessengerAbi } from '@/abis/cctp2';
-import { messageTransmitterAbi } from '@/abis/cctp2';
-import { addressToBytes32 } from '@/lib/cctp2';
+import { tokenMessengerAbi, messageTransmitterAbi } from '@/abis/cctp2';
+import { addressToBytes32, CCTP2_DOMAINS } from '@/lib/cctp2';
 import type { Quote } from '@/types/quote';
+
+// 目标链 MessageTransmitterV2 合约地址
+const MESSAGE_TRANSMITTER_ADDRESS = '0x81D40F21F12A8F0E3252Bccb954D722d4c464B64';
+
+// Iris API 地址
+const IRIS_API_BASE = 'https://iris-api.circle.com';
+
+// chainId → viem chain 映射
+const CHAIN_MAP: Record<number, any> = {
+  1: mainnet,
+  10: optimism,
+  42161: arbitrum,
+  8453: base,
+  137: polygon,
+  43114: avalanche,
+};
 
 // 执行步骤状态
 export type ExecutionStep =
@@ -18,9 +34,8 @@ export type ExecutionStep =
   | 'approve_confirming'
   | 'burning'
   | 'burn_confirming'
-  | 'attesting'
-  | 'minting'
-  | 'mint_confirming'
+  | 'waiting_attestation'
+  | 'waiting_mint'
   | 'completed'
   | 'failed';
 
@@ -29,7 +44,6 @@ interface ExecutionState {
   orderNo: string | null;
   burnTxHash: Hash | null;
   mintTxHash: Hash | null;
-  attestation: string | null;
   error: string | null;
 }
 
@@ -41,27 +55,25 @@ export const STEP_INFO: Record<ExecutionStep, { label: string; description: stri
   approve_confirming: { label: '授权确认中', description: '等待授权交易确认...' },
   burning: { label: '发送中', description: '请在钱包中确认跨链交易...' },
   burn_confirming: { label: '发送确认中', description: '等待源链交易确认...' },
-  attesting: { label: '等待证明', description: '等待 Circle 生成跨链证明...' },
-  minting: { label: '铸造中', description: '请在钱包中确认铸造交易...' },
-  mint_confirming: { label: '铸造确认中', description: '等待目标链交易确认...' },
+  waiting_attestation: { label: '等待证明', description: '等待 Circle 生成跨链证明...' },
+  waiting_mint: { label: '等待到账', description: 'Circle Relayer 正在自动铸造 USDC...' },
   completed: { label: '已完成', description: '跨链完成！' },
   failed: { label: '失败', description: '跨链失败' },
 };
 
 export function useBridgeExecution() {
   const { address } = useAccount();
-  const chainId = useChainId();
-
+  const { switchChainAsync } = useSwitchChain();
   const [state, setState] = useState<ExecutionState>({
     step: 'idle',
     orderNo: null,
     burnTxHash: null,
     mintTxHash: null,
-    attestation: null,
     error: null,
   });
 
   const { writeContractAsync } = useWriteContract();
+  const publicClient = usePublicClient();
 
   // 更新步骤
   const updateStep = useCallback(
@@ -83,6 +95,70 @@ export function useBridgeExecution() {
     [],
   );
 
+  // 轮询 Iris API 获取 attestation
+  const pollAttestation = useCallback(
+    async (txHash: string, srcDomain: number): Promise<any> => {
+      const url = `${IRIS_API_BASE}/v2/messages/${srcDomain}?transactionHash=${txHash}`;
+      console.log('[Attestation] 开始轮询 Iris API:', url);
+
+      for (let i = 0; i < 120; i++) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = await res.json();
+            const msg = data.messages?.[0];
+            if (msg?.status === 'complete') {
+              console.log('[Attestation] 已获取证明');
+              return msg;
+            }
+          }
+        } catch (e) {
+          console.warn('[Attestation] 轮询异常:', e);
+        }
+        await new Promise(r => setTimeout(r, 5000));
+      }
+      throw new Error('获取证明超时');
+    },
+    [],
+  );
+
+  // 轮询目标链 usedNonces 检查 mint 状态
+  const pollMintStatus = useCallback(
+    async (message: string, toChainId: number): Promise<void> => {
+      const messageHash = keccak256(toBytes(message));
+      console.log('[Mint] 开始轮询目标链 usedNonces, messageHash:', messageHash);
+
+      const chain = CHAIN_MAP[toChainId];
+      if (!chain) throw new Error(`不支持的链: ${toChainId}`);
+
+      const client = createPublicClient({
+        chain,
+        transport: http(),
+      });
+
+      for (let i = 0; i < 120; i++) {
+        try {
+          const result = await client.readContract({
+            address: MESSAGE_TRANSMITTER_ADDRESS as `0x${string}`,
+            abi: messageTransmitterAbi,
+            functionName: 'usedNonces',
+            args: [messageHash],
+          });
+
+          if (result === true) {
+            console.log('[Mint] nonce 已使用，Relayer mint 已完成');
+            return;
+          }
+        } catch (e) {
+          console.warn('[Mint] 轮询异常:', e);
+        }
+        await new Promise(r => setTimeout(r, 5000));
+      }
+      throw new Error('等待 mint 超时');
+    },
+    [],
+  );
+
   // 执行跨链
   const execute = useCallback(
     async (quote: Quote) => {
@@ -94,8 +170,8 @@ export function useBridgeExecution() {
       try {
         // Step 1: 创建订单
         updateStep('creating_order');
-
-        const orderResult = await api.post<{ orderNo: string }>('/api/bridge/order', {
+        await switchChainAsync({ chainId: quote.fromChainId });
+        const orderPayload = {
           userAddress: address,
           recipientAddress: address,
           fromChainId: quote.fromChainId,
@@ -104,7 +180,11 @@ export function useBridgeExecution() {
           toTokenAddress: quote.toToken.address,
           amount: quote.amount,
           amountDisplay: quote.amountDisplay,
-        });
+        };
+        console.log('[Bridge] 创建订单，请求数据:', orderPayload);
+
+        const orderResult = await api.post<{ orderNo: string }>('/api/bridge/order', orderPayload);
+        console.log('[Bridge] 订单创建成功:', orderResult);
 
         const orderNo = orderResult.orderNo;
         setState(prev => ({ ...prev, orderNo }));
@@ -116,19 +196,29 @@ export function useBridgeExecution() {
         const cctp2Contract = approveStep?.contractAddress;
         if (!cctp2Contract) throw new Error('找不到 CCTP2 合约地址');
 
+        const amountBigInt = BigInt(quote.amount);
+
         const approveHash = await writeContractAsync({
           address: quote.fromToken.address as `0x${string}`,
           abi: erc20Abi,
           functionName: 'approve',
           args: [
             cctp2Contract as `0x${string}`,
-            parseUnits(quote.amount, quote.fromToken.decimals),
+            amountBigInt,
           ],
           chainId: quote.fromChainId,
         });
 
         updateStep('approve_confirming');
         await reportEvent(orderNo, 'approved', { txHash: approveHash });
+
+        if (!publicClient) throw new Error('无法获取公共客户端');
+        const approveReceipt = await publicClient.waitForTransactionReceipt({
+          hash: approveHash,
+        });
+        if (approveReceipt.status !== 'success') {
+          throw new Error('USDC 授权交易失败');
+        }
 
         // Step 3: Burn USDC (depositForBurn)
         updateStep('burning');
@@ -137,15 +227,21 @@ export function useBridgeExecution() {
         const destinationDomain = Number(burnStep?.params?.destinationDomain);
         const mintRecipientBytes32 = addressToBytes32(address) as `0x${string}`;
 
+        const maxFee = BigInt(500);
+        const minFinalityThreshold = 1000;
+
         const burnHash = await writeContractAsync({
           address: cctp2Contract as `0x${string}`,
           abi: tokenMessengerAbi,
           functionName: 'depositForBurn',
           args: [
-            parseUnits(quote.amount, quote.fromToken.decimals),
+            amountBigInt,
             destinationDomain,
             mintRecipientBytes32,
             quote.fromToken.address as `0x${string}`,
+            '0x0000000000000000000000000000000000000000000000000000000000000000' as `0x${string}`,
+            maxFee,
+            minFinalityThreshold,
           ],
           chainId: quote.fromChainId,
         });
@@ -154,22 +250,35 @@ export function useBridgeExecution() {
         updateStep('burn_confirming');
         await reportEvent(orderNo, 'burn_sent', { txHash: burnHash });
 
-        // 注意：这里需要等待交易确认
-        // 在实际实现中，应该使用 useWaitForTransactionReceipt
-        // 但由于这是在 useCallback 中，我们需要手动等待
-        // 简化处理：直接进入 attesting 状态
+        const receipt = await publicClient.waitForTransactionReceipt({
+          hash: burnHash,
+        });
+
+        if (receipt.status !== 'success') {
+          throw new Error('Burn 交易执行失败');
+        }
+
         await reportEvent(orderNo, 'burn_confirmed', { txHash: burnHash });
 
-        // Step 4: 等待 Circle 证明
-        updateStep('attesting');
-        await reportEvent(orderNo, 'attestation_received', { attestationHash: '' });
+        // Step 4: 等待 Circle 生成证明
+        updateStep('waiting_attestation');
+        const srcDomain = CCTP2_DOMAINS[quote.fromChainId];
+        if (srcDomain === undefined) throw new Error(`不支持的源链: ${quote.fromChainId}`);
 
-        // Step 5: Mint（这一步需要 attestation，实际由用户手动触发或自动轮询后触发）
-        // V1 简化：直接标记为等待证明完成
-        // 实际的 mint 操作需要在 attestation 完成后执行
+        const attestationData = await pollAttestation(burnHash, srcDomain);
+
+        // Step 5: 等待 Relayer 自动完成 mint
+        updateStep('waiting_mint');
+        await pollMintStatus(attestationData.message, quote.toChainId);
+
+        // 完成
+        updateStep('completed');
+        await reportEvent(orderNo, 'completed');
+
       } catch (error: unknown) {
         const errorMsg =
           error instanceof Error ? error.message : '执行失败';
+        console.error('[Bridge] 执行失败:', errorMsg, error);
         setState(prev => ({ ...prev, step: 'failed', error: errorMsg }));
 
         if (state.orderNo) {
@@ -177,46 +286,7 @@ export function useBridgeExecution() {
         }
       }
     },
-    [address, writeContractAsync, updateStep, reportEvent, state.orderNo],
-  );
-
-  // 执行 mint（当 attestation 完成后调用）
-  const executeMint = useCallback(
-    async (quote: Quote, attestation: string) => {
-      if (!state.burnTxHash || !state.orderNo) return;
-
-      try {
-        updateStep('minting');
-
-        const mintStep = quote.steps.find(s => s.action === 'mint');
-        const cctp2Contract = mintStep?.contractAddress;
-        if (!cctp2Contract) throw new Error('找不到 MessageTransmitter 合约地址');
-
-        // 注意：实际的 message 参数需要从 burn 交易中获取
-        // V1 简化处理：这里需要从后端或链上获取 message
-        const message = ''; // TODO: 从 burn tx 中获取 message
-
-        const mintHash = await writeContractAsync({
-          address: cctp2Contract as `0x${string}`,
-          abi: messageTransmitterAbi,
-          functionName: 'receiveMessage',
-          args: [message as `0x${string}`, attestation as `0x${string}`],
-          chainId: quote.toChainId,
-        });
-
-        setState(prev => ({ ...prev, mintTxHash: mintHash }));
-        updateStep('mint_confirming');
-        await reportEvent(state.orderNo, 'mint_sent', { toTxHash: mintHash });
-        await reportEvent(state.orderNo, 'mint_confirmed', { toTxHash: mintHash });
-
-        updateStep('completed');
-      } catch (error: unknown) {
-        const errorMsg =
-          error instanceof Error ? error.message : 'Mint 失败';
-        setState(prev => ({ ...prev, step: 'failed', error: errorMsg }));
-      }
-    },
-    [state.burnTxHash, state.orderNo, writeContractAsync, updateStep, reportEvent],
+    [address, writeContractAsync, publicClient, updateStep, reportEvent, state.orderNo, switchChainAsync, pollAttestation, pollMintStatus],
   );
 
   // 重置状态
@@ -226,7 +296,6 @@ export function useBridgeExecution() {
       orderNo: null,
       burnTxHash: null,
       mintTxHash: null,
-      attestation: null,
       error: null,
     });
   }, []);
@@ -235,7 +304,6 @@ export function useBridgeExecution() {
     ...state,
     stepInfo: STEP_INFO[state.step],
     execute,
-    executeMint,
     reset,
     isIdle: state.step === 'idle',
     isRunning: !['idle', 'completed', 'failed'].includes(state.step),

@@ -8,7 +8,7 @@
       "netCode": 4,
       "icon": "https://cdn.fireflylabs.app/public/chain/ArbitrumOne.png",
       "explorer": "https://arbiscan.io/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 1,
       "tags": [
         "EVM",
@@ -17,7 +17,7 @@
       "fromOrder": 5,
       "dstOrder": 0,
       "cctp1": "0x19330d10D9Cc8751218eaf51E8885D058642E08A",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [
         "aave",
         "uniswap",
@@ -33,7 +33,7 @@
       "netCode": 12,
       "icon": "https://cdn.fireflylabs.app/public/chain/BaseMainnet2.jpg",
       "explorer": "https://explorer.base.org/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 2,
       "tags": [
         "EVM",
@@ -42,7 +42,7 @@
       "fromOrder": 10,
       "dstOrder": 14,
       "cctp1": "0x1682Ae6375C4E4A97e4B583BC394c861A46D8962",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [
         "aave",
         "uniswap"
@@ -57,7 +57,7 @@
       "netCode": 3,
       "icon": "https://cdn.fireflylabs.app/public/chain/Optimism2.png",
       "explorer": "https://optimistic.etherscan.io/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 3,
       "tags": [
         "EVM",
@@ -66,7 +66,7 @@
       "fromOrder": 0,
       "dstOrder": 1,
       "cctp1": "0x2B4069517957735bE00ceE0fadAE88a26365528f",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [
         "aave",
         "uniswap",
@@ -82,7 +82,7 @@
       "netCode": 21,
       "icon": "https://cdn.fireflylabs.app/public/chain/Polygon_PoS.png",
       "explorer": "https://polygonscan.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 4,
       "tags": [
         "EVM",
@@ -91,7 +91,7 @@
       "fromOrder": 6,
       "dstOrder": 6,
       "cctp1": "0x9daF8c91AEFAE50b9c0E69629D3F6Ca40cA3B3FE",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [
         "aave",
         "uniswap"
@@ -106,7 +106,7 @@
       "netCode": 10,
       "icon": "https://cdn.fireflylabs.app/public/chain/Polygon.png",
       "explorer": "https://zkevm.polygonscan.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 5,
       "tags": [
         "EVM",
@@ -127,7 +127,7 @@
       "netCode": 22,
       "icon": "https://cdn.fireflylabs.app/public/chain/okbTestnet.png",
       "explorer": "https://www.oklink.com/xlayer/",
-      "depositContract": "0x5eec3660830fc0aa8053d6048d11276fcf29402f",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 6,
       "tags": [
         "EVM",
@@ -148,7 +148,7 @@
       "netCode": 15,
       "icon": "https://cdn.fireflylabs.app/public/chain/bnb_logo.png",
       "explorer": "https://bscscan.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 7,
       "tags": [
         "EVM",
@@ -172,7 +172,7 @@
       "netCode": 1,
       "icon": "https://cdn.fireflylabs.app/public/chain/Ethereum.png",
       "explorer": "https://etherscan.io/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 8,
       "tags": [
         "EVM",
@@ -181,7 +181,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "0xBd3fa81B58Ba92a82136038B25aDec7066af3155",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [
         "aave",
         "opensea",
@@ -197,7 +197,7 @@
       "netCode": 107,
       "icon": "https://cdn.fireflylabs.app/public/chain/AvalancheMainnet.jpg",
       "explorer": "https://snowtrace.io/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9,
       "tags": [
         "EVM",
@@ -206,7 +206,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "0x6B25532e1060CE10cc3B0A99e5683b91BFDe6982",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [],
       "domain": 1,
       "type": "All"
@@ -218,7 +218,7 @@
       "netCode": 7,
       "icon": "https://cdn.fireflylabs.app/public/chain/Linea.png",
       "explorer": "https://lineascan.build/",
-      "depositContract": "0x3c167F5B05FA97d11601F6e187B0d100A95595Ba",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 10,
       "tags": [
         "EVM",
@@ -227,7 +227,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [
         "aave"
       ],
@@ -241,7 +241,7 @@
       "netCode": 71,
       "icon": "https://cdn.fireflylabs.app/public/chain/SonicMainnet.png",
       "explorer": "https://sonicscan.org/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 11,
       "tags": [
         "EVM",
@@ -250,7 +250,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [
         "aave"
       ],
@@ -264,7 +264,7 @@
       "netCode": 64,
       "icon": "https://cdn.fireflylabs.app/public/chain/Unichain.png",
       "explorer": "https://uniscan.xyz/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 12,
       "tags": [
         "EVM",
@@ -273,7 +273,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "0x4e744b28E787c3aD0e810eD65A24461D4ac5a762",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [
         "uniswap",
         "opensea"
@@ -288,7 +288,7 @@
       "netCode": 98,
       "icon": "https://cdn.fireflylabs.app/public/chain/PlumeMainnet.webp",
       "explorer": "https://explorer.plume.org/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 13,
       "tags": [
         "EVM",
@@ -297,7 +297,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [],
       "domain": 22,
       "type": "All"
@@ -309,7 +309,7 @@
       "netCode": 65,
       "icon": "https://cdn.fireflylabs.app/public/chain/WorldChainMainnet.png",
       "explorer": "https://worldchain-mainnet-explorer.alchemy.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 14,
       "tags": [
         "EVM",
@@ -318,7 +318,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [
         "uniswap"
       ],
@@ -332,7 +332,7 @@
       "netCode": 68,
       "icon": "https://cdn.fireflylabs.app/public/chain/SoneiumMainnet.png",
       "explorer": "https://soneium.blockscout.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 15,
       "tags": [
         "EVM",
@@ -357,7 +357,7 @@
       "netCode": 69,
       "icon": "https://cdn.fireflylabs.app/public/chain/AbstractMainnet.png",
       "explorer": "https://abscan.org/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 16,
       "tags": [
         "EVM",
@@ -378,7 +378,7 @@
       "netCode": 2,
       "icon": "https://cdn.fireflylabs.app/public/chain/zkEra.png",
       "explorer": "https://era.zksync.network/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 17,
       "tags": [
         "EVM",
@@ -402,7 +402,7 @@
       "netCode": 91,
       "icon": "https://cdn.fireflylabs.app/public/chain/HemiMainnet.png",
       "explorer": "https://explorer.hemi.xyz/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 18,
       "tags": [
         "EVM",
@@ -423,7 +423,7 @@
       "netCode": 70,
       "icon": "https://cdn.fireflylabs.app/public/chain/InkMainnet.png",
       "explorer": "https://explorer.inkonchain.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 19,
       "tags": [
         "EVM",
@@ -432,7 +432,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [],
       "domain": 21,
       "type": "All"
@@ -444,7 +444,7 @@
       "netCode": 18,
       "icon": "https://cdn.fireflylabs.app/public/chain/Manta.png",
       "explorer": "https://pacific-explorer.manta.network/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 20,
       "tags": [
         "EVM",
@@ -465,7 +465,7 @@
       "netCode": 74,
       "icon": "https://cdn.fireflylabs.app/public/chain/CronosMainnet.png",
       "explorer": "https://cronoscan.com/",
-      "depositContract": "0x3c167F5B05FA97d11601F6e187B0d100A95595Ba",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 21,
       "tags": [
         "EVM",
@@ -486,7 +486,7 @@
       "netCode": 109,
       "icon": "https://cdn.fireflylabs.app/public/chain/ConfluxMainnet.png",
       "explorer": "https://evm.confluxscan.org/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 22,
       "tags": [
         "EVM",
@@ -507,7 +507,7 @@
       "netCode": 11,
       "icon": "https://cdn.fireflylabs.app/public/chain/Mantle.png",
       "explorer": "https://mantlescan.xyz/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 23,
       "tags": [
         "EVM",
@@ -528,7 +528,7 @@
       "netCode": 6,
       "icon": "https://cdn.fireflylabs.app/public/chain/Scroll.png",
       "explorer": "https://scrollscan.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 24,
       "tags": [
         "EVM",
@@ -551,7 +551,7 @@
       "netCode": 27,
       "icon": "https://cdn.fireflylabs.app/public/chain/Blast.png",
       "explorer": "https://blastscan.io/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 25,
       "tags": [
         "EVM",
@@ -575,7 +575,7 @@
       "netCode": 25,
       "icon": "https://cdn.fireflylabs.app/public/chain/Metis.png",
       "explorer": "https://metisscan.info/",
-      "depositContract": "0xf4772743C93dfB6c3E677BDf44fB98635955D5B6",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 26,
       "tags": [
         "EVM",
@@ -598,7 +598,7 @@
       "netCode": 20,
       "icon": "https://cdn.fireflylabs.app/public/chain/zeta.png",
       "explorer": "https://zetachain.blockscout.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 27,
       "tags": [
         "EVM",
@@ -619,7 +619,7 @@
       "netCode": 101,
       "icon": "https://cdn.fireflylabs.app/public/chain/GnosisMainnet.jpg",
       "explorer": "https://gnosisscan.io/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 28,
       "tags": [
         "EVM",
@@ -640,7 +640,7 @@
       "netCode": 103,
       "icon": "https://cdn.fireflylabs.app/public/chain/ShapeMainnet.png",
       "explorer": "https://shapescan.xyz/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 29,
       "tags": [
         "EVM",
@@ -661,7 +661,7 @@
       "netCode": 57,
       "icon": "https://cdn.fireflylabs.app/public/chain/Redstone.png",
       "explorer": "https://explorer.redstone.xyz/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 30,
       "tags": [
         "EVM",
@@ -682,7 +682,7 @@
       "netCode": 104,
       "icon": "https://cdn.fireflylabs.app/public/chain/FlowMainnet.jpg",
       "explorer": "https://evm.flowscan.io/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 31,
       "tags": [
         "EVM",
@@ -703,7 +703,7 @@
       "netCode": 96,
       "icon": "https://cdn.fireflylabs.app/uploads/03e1946e-6894-4ef4-9922-efb94718ccf4.png",
       "explorer": "https://www.hyperscan.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 32,
       "tags": [
         "EVM",
@@ -713,7 +713,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [],
       "domain": 19,
       "type": "All"
@@ -725,7 +725,7 @@
       "netCode": 51,
       "icon": "https://cdn.fireflylabs.app/public/chain/Gravity.png",
       "explorer": "https://explorer.gravity.xyz/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 33,
       "tags": [
         "EVM",
@@ -746,7 +746,7 @@
       "netCode": 94,
       "icon": "https://cdn.fireflylabs.app/public/chain/Ronin.png",
       "explorer": "https://app.roninchain.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 34,
       "tags": [
         "EVM",
@@ -767,7 +767,7 @@
       "netCode": 50,
       "icon": "https://cdn.fireflylabs.app/public/chain/Cyber.png",
       "explorer": "https://cyberscan.co/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 35,
       "tags": [
         "EVM",
@@ -788,7 +788,7 @@
       "netCode": 102,
       "icon": "https://cdn.fireflylabs.app/public/chain/ApeChainMainnet.png",
       "explorer": "https://apescan.io/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 36,
       "tags": [
         "EVM",
@@ -809,7 +809,7 @@
       "netCode": 30,
       "icon": "https://cdn.fireflylabs.app/public/chain/Mode.png",
       "explorer": "https://explorer.mode.network/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 37,
       "tags": [
         "EVM",
@@ -830,7 +830,7 @@
       "netCode": 5,
       "icon": "https://cdn.fireflylabs.app/public/chain/ArbitrumNova.png",
       "explorer": "https://nova.arbiscan.io/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 38,
       "tags": [
         "EVM",
@@ -851,7 +851,7 @@
       "netCode": 100,
       "icon": "https://cdn.fireflylabs.app/public/chain/CeloMainnet.jpg",
       "explorer": "https://explorer.celo.org/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 39,
       "tags": [
         "EVM",
@@ -872,7 +872,7 @@
       "netCode": 79,
       "icon": "https://cdn.fireflylabs.app/public/chain/bearMainnet.jpg",
       "explorer": "https://berascan.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 40,
       "tags": [
         "EVM",
@@ -893,7 +893,7 @@
       "netCode": 9,
       "icon": "https://cdn.fireflylabs.app/public/chain/Taiko.png",
       "explorer": "https://taikoscan.io/",
-      "depositContract": "0x6D62A83d5D36981B48471B0fD1fF6d9d67a86F9B",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 41,
       "tags": [
         "EVM",
@@ -914,7 +914,7 @@
       "netCode": 111,
       "icon": "https://cdn.fireflylabs.app/public/chain/KatanaMainnet.jpg",
       "explorer": "https://katanascan.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 42,
       "tags": [
         "EVM",
@@ -935,7 +935,7 @@
       "netCode": 13,
       "icon": "https://cdn.fireflylabs.app/public/chain/zora_logo.webp",
       "explorer": "https://explorer.zora.energy/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 43,
       "tags": [
         "EVM",
@@ -959,7 +959,7 @@
       "netCode": 58,
       "icon": "https://cdn.fireflylabs.app/public/chain/RARI.png",
       "explorer": "https://mainnet.explorer.rarichain.org/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 44,
       "tags": [
         "EVM",
@@ -980,7 +980,7 @@
       "netCode": 80,
       "icon": "https://cdn.fireflylabs.app/public/chain/LensMainnet.png",
       "explorer": "https://explorer.lens.xyz/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 1600,
       "tags": [
         "EVM",
@@ -1001,7 +1001,7 @@
       "netCode": 16,
       "icon": "https://cdn.fireflylabs.app/public/chain/bnb_logo.png",
       "explorer": "https://opbnb.bscscan.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 1800,
       "tags": [
         "EVM",
@@ -1022,7 +1022,7 @@
       "netCode": 63,
       "icon": "https://cdn.fireflylabs.app/public/chain/Morph.png",
       "explorer": "https://explorer.morphl2.io/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 1900,
       "tags": [
         "EVM",
@@ -1031,7 +1031,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [],
       "domain": 30,
       "type": "Limited"
@@ -1043,7 +1043,7 @@
       "netCode": 67,
       "icon": "https://cdn.fireflylabs.app/public/chain/ZircuitMainnet.png",
       "explorer": "https://explorer.zircuit.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 2500,
       "tags": [
         "EVM",
@@ -1064,7 +1064,7 @@
       "netCode": 76,
       "icon": "https://cdn.fireflylabs.app/public/chain/HashKeyMainnet.png",
       "explorer": "https://hashkey.blockscout.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 2600,
       "tags": [
         "EVM",
@@ -1085,7 +1085,7 @@
       "netCode": 97,
       "icon": "https://cdn.fireflylabs.app/public/chain/CronoszkEVMMainnet.png",
       "explorer": "https://explorer.zkevm.cronos.org/",
-      "depositContract": "0xd2b9f19619f44E4311DF09996262c91D07B5472b",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 2800,
       "tags": [
         "EVM",
@@ -1106,7 +1106,7 @@
       "netCode": 93,
       "icon": "https://cdn.fireflylabs.app/public/chain/SuperPosition.jpg",
       "explorer": "https://explorer.superposition.so/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 3200,
       "tags": [
         "EVM",
@@ -1127,7 +1127,7 @@
       "netCode": 49,
       "icon": "https://cdn.fireflylabs.app/public/chain/Mint.png",
       "explorer": "https://explorer.mintchain.io/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 3400,
       "tags": [
         "EVM",
@@ -1148,7 +1148,7 @@
       "netCode": 81,
       "icon": "https://cdn.fireflylabs.app/public/chain/LiskMainnet.png",
       "explorer": "https://blockscout.lisk.com",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 3600,
       "tags": [
         "EVM",
@@ -1169,7 +1169,7 @@
       "netCode": 89,
       "icon": "https://cdn.fireflylabs.app/public/chain/Kaia.jpg",
       "explorer": "https://kaiascan.io/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 3800,
       "tags": [
         "EVM",
@@ -1190,7 +1190,7 @@
       "netCode": 36,
       "icon": "https://cdn.fireflylabs.app/public/chain/Zklink.png",
       "explorer": "https://explorer.zklink.io/",
-      "depositContract": "0xd2b9f19619f44E4311DF09996262c91D07B5472b",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 3900,
       "tags": [
         "EVM",
@@ -1211,7 +1211,7 @@
       "netCode": 34,
       "icon": "https://cdn.fireflylabs.app/public/chain/Fraxtal.png",
       "explorer": "https://fraxscan.com/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 4200,
       "tags": [
         "EVM",
@@ -1232,7 +1232,7 @@
       "netCode": 72,
       "icon": "https://cdn.fireflylabs.app/public/chain/Vana.jpg",
       "explorer": "https://vanascan.io/",
-      "depositContract": "0x40Df764da908a700DAA1fD1B51B5dEd337640843",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 4300,
       "tags": [
         "EVM",
@@ -1253,7 +1253,7 @@
       "netCode": 92,
       "icon": "https://cdn.fireflylabs.app/public/chain/ZeroMainnet.png",
       "explorer": "https://explorer.zero.network/",
-      "depositContract": "0xd2b9f19619f44E4311DF09996262c91D07B5472b",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 4400,
       "tags": [
         "EVM",
@@ -1274,7 +1274,7 @@
       "netCode": 54,
       "icon": "https://cdn.fireflylabs.app/public/chain/AlienX.png",
       "explorer": "https://explorer.alienxchain.io/",
-      "depositContract": "0x40Df764da908a700DAA1fD1B51B5dEd337640843",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 4500,
       "tags": [
         "EVM",
@@ -1295,7 +1295,7 @@
       "netCode": 78,
       "icon": "https://cdn.fireflylabs.app/public/chain/StoryMainnet.jpg",
       "explorer": "https://www.storyscan.io/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 4900,
       "tags": [
         "EVM",
@@ -1316,7 +1316,7 @@
       "netCode": 47,
       "icon": "https://cdn.fireflylabs.app/public/chain/Bob.png",
       "explorer": "https://explorer.gobob.xyz/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 5000,
       "tags": [
         "EVM",
@@ -1337,7 +1337,7 @@
       "netCode": 105,
       "icon": "https://cdn.fireflylabs.app/public/chain/B3Mainnet.jpg",
       "explorer": "https://explorer.b3.fun/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 5200,
       "tags": [
         "EVM",
@@ -1358,7 +1358,7 @@
       "netCode": 115,
       "icon": "https://cdn.fireflylabs.app/public/chain/XDCMainnet.png",
       "explorer": "https://xdcscan.com/",
-      "depositContract": "0x0061f8549e337be2a47d938f6fb3289be89bae97",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "EVM",
@@ -1367,7 +1367,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [],
       "domain": 18,
       "type": "Limited"
@@ -1400,7 +1400,7 @@
       "netCode": 117,
       "icon": "https://cdn.fireflylabs.app/public/chain/Monad.png",
       "explorer": "https://monadscan.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "EVM",
@@ -1410,7 +1410,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [],
       "domain": 15,
       "type": "Limited"
@@ -1422,7 +1422,7 @@
       "netCode": 173,
       "icon": "https://cdn.fireflylabs.app/public/chain/ENIMainnet.png",
       "explorer": "https://scan.eniac.network/",
-      "depositContract": "0x3c167f5b05fa97d11601f6e187b0d100a95595ba",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "EVM",
@@ -1485,7 +1485,7 @@
       "netCode": 913,
       "icon": "https://cdn.fireflylabs.app/public/chain/zkEra.png",
       "explorer": "https://sepolia.explorer.zksync.io/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"
@@ -1547,7 +1547,7 @@
       "netCode": 907,
       "icon": "https://cdn.fireflylabs.app/public/chain/Mode.png",
       "explorer": "https://sepolia.explorer.mode.network/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"
@@ -1567,7 +1567,7 @@
       "netCode": 118,
       "icon": "https://cdn.fireflylabs.app/public/chain/StableMainnet.png",
       "explorer": "https://stablescan.xyz/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "EVM",
@@ -1610,7 +1610,7 @@
       "netCode": 904,
       "icon": "https://cdn.fireflylabs.app/public/chain/Unichain.png",
       "explorer": "https://sepolia.uniscan.xyz/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"
@@ -1630,7 +1630,7 @@
       "netCode": 106,
       "icon": "https://cdn.fireflylabs.app/public/chain/SeiMainnet.jpg",
       "explorer": "https://seitrace.com/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "EVM",
@@ -1639,7 +1639,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [],
       "domain": 16,
       "type": "Limited"
@@ -1669,7 +1669,7 @@
       "netCode": 905,
       "icon": "https://cdn.fireflylabs.app/public/chain/SoneiumMainnet.png",
       "explorer": "https://explorer-testnet.soneium.org/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"
@@ -1689,7 +1689,7 @@
       "netCode": 912,
       "icon": "https://cdn.fireflylabs.app/public/chain/Kroma.png",
       "explorer": "https://blockscout.sepolia.kroma.network/",
-      "depositContract": "0x40Df764da908a700DAA1fD1B51B5dEd337640843",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"
@@ -1793,7 +1793,7 @@
       "netCode": 909,
       "icon": "https://cdn.fireflylabs.app/public/chain/WorldChainMainnet.png",
       "explorer": "https://worldchain-sepolia.explorer.alchemy.com/",
-      "depositContract": "0x40Df764da908a700DAA1fD1B51B5dEd337640843",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"
@@ -1813,7 +1813,7 @@
       "netCode": 114,
       "icon": "https://cdn.fireflylabs.app/public/chain/Humanode.jpg",
       "explorer": "https://humanode.subscan.io/",
-      "depositContract": "0xb8b27a904d3ff8a1021dc49c4448c5d47c27b6ce",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "EVM",
@@ -1834,7 +1834,7 @@
       "netCode": 88,
       "icon": "https://cdn.fireflylabs.app/public/chain/DuckChain.jpg",
       "explorer": "https://scan.duckchain.io/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "EVM",
@@ -1876,7 +1876,7 @@
       "netCode": 915,
       "icon": "https://cdn.fireflylabs.app/public/chain/MegaETH.png",
       "explorer": "https://www.megaexplorer.xyz/",
-      "depositContract": "0x40Df764da908a700DAA1fD1B51B5dEd337640843",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"
@@ -1896,7 +1896,7 @@
       "netCode": 116,
       "icon": "https://cdn.fireflylabs.app/public/chain/PlasmaMainnet.jpg",
       "explorer": "https://plasmascan.to/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "EVM",
@@ -2001,7 +2001,7 @@
       "netCode": 914,
       "icon": "https://cdn.fireflylabs.app/public/chain/ZircuitMainnet.png",
       "explorer": "https://explorer.testnet.zircuit.com/",
-      "depositContract": "0x40Df764da908a700DAA1fD1B51B5dEd337640843",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"
@@ -2039,7 +2039,7 @@
       "netCode": 901,
       "icon": "https://cdn.fireflylabs.app/public/chain/Linea.png",
       "explorer": "https://sepolia.lineascan.build/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"
@@ -2059,7 +2059,7 @@
       "netCode": 108,
       "icon": "https://cdn.fireflylabs.app/public/chain/CodexMainnet2.jpg",
       "explorer": "https://explorer.codex.xyz/",
-      "depositContract": "0xcbCD511CcF92Da77245C4aE936e574B630FF0001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "EVM",
@@ -2068,7 +2068,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "",
-      "cctp2": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [],
       "domain": 12,
       "type": "Limited"
@@ -2080,7 +2080,7 @@
       "netCode": 903,
       "icon": "https://cdn.fireflylabs.app/public/chain/Base.png",
       "explorer": "https://sepolia.basescan.org/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"
@@ -2142,7 +2142,7 @@
       "netCode": 99,
       "icon": "https://cdn.fireflylabs.app/public/chain/JuChain.jpg",
       "explorer": "https://juscan.io/",
-      "depositContract": "0x40Df764da908a700DAA1fD1B51B5dEd337640843",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "EVM",
@@ -2163,7 +2163,7 @@
       "netCode": 911,
       "icon": "https://cdn.fireflylabs.app/public/chain/ArbitrumOne.png",
       "explorer": "https://sepolia.arbiscan.io/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"
@@ -2183,7 +2183,7 @@
       "netCode": 902,
       "icon": "https://cdn.fireflylabs.app/public/chain/Scroll.png",
       "explorer": "https://sepolia.scrollscan.com/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"
@@ -2221,7 +2221,7 @@
       "netCode": 910,
       "icon": "https://cdn.fireflylabs.app/public/chain/InkMainnet.png",
       "explorer": "https://explorer-sepolia.inkonchain.com/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"
@@ -2315,7 +2315,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "",
-      "cctp2": "CCTPV2Sm4AdWt5296sk4P66VBZ7bEhcARwFaaS9YPbeC",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [],
       "domain": 5,
       "type": "Limited"
@@ -2412,7 +2412,7 @@
       "netCode": 83,
       "icon": "https://cdn.fireflylabs.app/public/chain/StarknetMainnet.png",
       "explorer": "https://starkscan.co/",
-      "depositContract": "0x050676c938f4a3e7aabfd65400d6a40f1f2acfff321360aa7a91013b8df29e2c",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Mainnet",
@@ -2421,7 +2421,7 @@
       "fromOrder": 0,
       "dstOrder": 0,
       "cctp1": "",
-      "cctp2": "0x07d421B9cA8aA32DF259965cDA8ACb93F7599F69209A41872AE84638B2A20F2a",
+      "cctp2": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
       "skeys": [],
       "domain": 25,
       "type": "Limited"
@@ -2454,7 +2454,7 @@
       "netCode": 85,
       "icon": "https://cdn.fireflylabs.app/public/chain/MovementMainnet.jpg",
       "explorer": "https://explorer.movementnetwork.xyz/?network=mainnet",
-      "depositContract": "0x754376dd33cfe751e35a36d76c2063962ae9e716a7aec762fb508308209d77b6",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Mainnet",
@@ -2540,7 +2540,7 @@
       "netCode": 113,
       "icon": "https://cdn.fireflylabs.app/public/chain/AptosMainnet.jpg",
       "explorer": "https://explorer.aptoslabs.com/",
-      "depositContract": "0xba7e40723e3e735a4e504e2db4f9d87afccd9ff5e07f1577192445327cf506d8",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Mainnet",
@@ -2561,7 +2561,7 @@
       "netCode": 119,
       "icon": "https://cdn.fireflylabs.app/public/chain/paradex.jpg",
       "explorer": "https://app.paradex.trade/explorer/",
-      "depositContract": "0x3ca9388f8d4e04adecbd7b06b9b24a33030a593522248a7bddd87afc0b61a0c",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Mainnet",
@@ -2600,7 +2600,7 @@
       "netCode": 900,
       "icon": "https://cdn.fireflylabs.app/public/chain/Sepolia.png",
       "explorer": "https://sepolia.etherscan.io/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"
@@ -2620,7 +2620,7 @@
       "netCode": 906,
       "icon": "https://cdn.fireflylabs.app/public/chain/zora_logo.webp",
       "explorer": "https://sepolia.explorer.zora.energy/",
-      "depositContract": "0xA858803c5a7a0d0D68dd4440f40dB363Faff1001",
+      "depositContract": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
       "orderWeight": 9999,
       "tags": [
         "Testnet"

@@ -1,5 +1,9 @@
 'use client';
 
+import { useRef } from 'react';
+import { useGSAP } from '@/lib/gsap';
+import { gsap } from '@/lib/gsap';
+
 type StepStatus = 'completed' | 'active' | 'pending' | 'failed';
 
 interface Step {
@@ -21,7 +25,7 @@ const STEPS: Step[] = [
   { id: 'approve', label: '授权 USDC', description: 'Approve USDC spending' },
   { id: 'burn', label: '发送跨链交易', description: 'Burn tokens on source chain' },
   { id: 'attestation', label: '等待 Circle 证明', description: 'Waiting for attestation' },
-  { id: 'mint', label: '目标链铸造', description: 'Mint tokens on destination chain' },
+  { id: 'mint', label: '目标链到账', description: 'Mint tokens on destination chain' },
 ];
 
 function getStepStatus(stepIndex: number, currentStep: ExecutionStepperProps['currentStep']): StepStatus {
@@ -103,21 +107,37 @@ function TxLink({ hash, label }: { hash: string; label: string }) {
 }
 
 export function ExecutionStepper({ currentStep, txHashes, error }: ExecutionStepperProps) {
-  return (
-    <div
-      className="relative rounded-2xl border border-surface-border bg-surface-muted/80 backdrop-blur-xl p-5 overflow-hidden"
-      style={{ animation: 'fadeInUp 0.5s ease-out 0.2s both' }}
-    >
-      {/* 玻璃质感高光 */}
-      <div className="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent pointer-events-none" />
+  const containerRef = useRef<HTMLDivElement>(null);
 
+  // GSAP 入场动画
+  useGSAP(() => {
+    if (!containerRef.current) return;
+
+    gsap.from('.stepper-step', {
+      opacity: 0,
+      x: -10,
+      duration: 0.3,
+      ease: 'power2.out',
+      stagger: 0.15,
+    });
+
+    return () => {
+      gsap.killTweensOf('.stepper-step');
+    };
+  }, { scope: containerRef });
+
+  return (
+    <div ref={containerRef} className="relative p-0 overflow-hidden">
       <div className="relative space-y-0">
         {STEPS.map((step, index) => {
           const status = getStepStatus(index, currentStep);
           const isLast = index === STEPS.length - 1;
 
           return (
-            <div key={step.id} className="flex gap-3">
+            <div
+              key={step.id}
+              className="stepper-step flex gap-3"
+            >
               {/* 左侧：图标 + 连接线 */}
               <div className="flex flex-col items-center">
                 <StatusIcon status={status} />

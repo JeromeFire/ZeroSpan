@@ -177,10 +177,10 @@ function SwapPanel({
 
 // 主组件
 export function SwapCard() {
-  const { address, isConnected } = useAccount();
+  const { address } = useAccount();
   const [fromAmount, setFromAmount] = useState('20');
-  const [slippage, setSlippage] = useState(0.5);
-  const [isAutoSlippage, setIsAutoSlippage] = useState(true);
+  const [slippage] = useState(0.5);
+  const [isAutoSlippage] = useState(true);
   const shouldReduceMotion = useReducedMotion();
 
   // 钱包地址格式化
